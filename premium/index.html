@@ -27,10 +27,10 @@ img{display:block;width:100%}
 #cover .frame{position:absolute;inset:16px;border:1px solid rgba(232,207,154,.75);outline:1px solid rgba(232,207,154,.28);outline-offset:6px;pointer-events:none}
 #cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 30px 11vh;text-align:center;color:#f7ecd4}
 .eyebrow{letter-spacing:.55em;text-indent:.55em;font-size:12px;color:var(--gold2)}
-.eternal{margin-top:14px;font-size:30px;letter-spacing:.32em;text-indent:.32em;font-weight:600;background:linear-gradient(100deg,#a97f3d,#f3dfae 45%,#c9a45c 60%,#f7e9c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eternal{margin-top:14px;font-size:27px;letter-spacing:.26em;text-indent:.26em;font-weight:600;color:#f3dfae;text-shadow:0 2px 18px rgba(201,164,92,.75),0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
 .eternal span{display:inline-block;opacity:0;transform:translateY(14px);animation:rise 1s ease forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.names{margin-top:20px;font-size:34px;letter-spacing:.28em;text-indent:.28em}
+.names{margin-top:20px;font-size:29px;letter-spacing:.16em;text-indent:.16em;white-space:nowrap}
 .names i{font-style:normal;color:var(--gold2);font-size:22px;vertical-align:4px}
 .date{margin-top:12px;font-size:15px;letter-spacing:.34em;text-indent:.34em;color:#efe0bd}
 .open{margin-top:30px;background:linear-gradient(180deg,#8c2424,#6d141a);color:#f7e9c4;border:1px solid var(--gold);padding:14px 46px;border-radius:999px;font-family:inherit;font-size:17px;letter-spacing:.45em;text-indent:.45em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:breathe 2.6s ease-in-out infinite}
@@ -82,7 +82,7 @@ form button{width:100%;margin-top:26px;background:linear-gradient(180deg,#8c2424
 #thanks{display:none;max-width:330px;margin:10px auto 0;background:#fffdf7;border:1px solid #e5d5ae;border-radius:14px;padding:30px 22px;font-size:16px;line-height:2}
 /* 结尾 */
 #end{position:relative;overflow:hidden}
-#end img{height:92svh;min-height:560px;object-fit:cover;object-position:50% 22%}
+#end img{height:86svh;min-height:520px;object-fit:cover;object-position:50% 30%}
 #end .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.25),rgba(10,8,6,.68))}
 #end .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 30px 10vh;text-align:center;color:#f7ecd4}
 #wm{position:fixed;inset:0;z-index:65;pointer-events:none;display:none;background:repeating-linear-gradient(-24deg,transparent 0 150px,rgba(184,142,79,.13) 150px 151px)}
@@ -234,9 +234,9 @@ function spawn(n,big){for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:big?H*
   r:big?3+Math.random()*5:1+Math.random()*2.6,vy:big?-(1+Math.random()*2.4):.5+Math.random()*1.1,
   vx:(Math.random()-.5)*(big?2.4:.7),rot:Math.random()*6.28,vr:(Math.random()-.5)*.08,
   petal:Math.random()<.42,c:cols[Math.random()*cols.length|0],a:.55+Math.random()*.45})}
-spawn(70,false);
+spawn(42,false);
 function tick(){ctx.clearRect(0,0,W,H);
-  if(parts.length<90&&Math.random()<.5)spawn(2,false);
+  if(parts.length<58&&Math.random()<.4)spawn(1,false);
   parts=parts.filter(p=>p.y<H+30&&p.y>-80);
   for(const p of parts){p.x+=p.vx+Math.sin(p.rot)*.6;p.y+=p.vy;p.vy+=burst>0?.035:0;p.rot+=p.vr;
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;

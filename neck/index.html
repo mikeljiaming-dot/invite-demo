@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f7d6d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="长健颈椎康复">
+<title>长健的颈椎康复计划</title>
+<meta name="description" content="每天10分钟，语音口令跟练：收下巴、等长对抗、W字夹背，练完打卡。">
+<meta property="og:title" content="长健的颈椎康复计划">
+<meta property="og:description" content="每天10分钟，跟着语音口令练，脖子挺直、下巴微收。">
+<meta property="og:image" content="https://mikeljiaming-dot.github.io/invite-demo/neck/cover.jpg">
+<meta property="og:url" content="https://mikeljiaming-dot.github.io/invite-demo/neck/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--pri:#2f7d6d;--pri2:#e3f1ed;--txt:#1f2a2a;--sub:#66706f;--warn:#c0392b;--warnbg:#fdecea;--amberbg:#fff6e0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+.app{max-width:520px;margin:0 auto;padding:0 14px calc(90px + env(safe-area-inset-bottom))}
+header{padding:calc(16px + env(safe-area-inset-top)) 2px 4px}
+h1{font-size:22px;margin:0}
+.subt{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card p{margin:6px 0}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:12px;font-size:17px;font-weight:600;background:var(--pri);color:#fff;margin:8px 0;cursor:pointer;font-family:inherit}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.warn{background:var(--warn);color:#fff}
+.btn.ghost{background:#eef0f0;color:var(--txt)}
+.btn.sm{min-height:44px;font-size:15px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e6e6;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.tabs button{flex:1;border:0;background:none;font-size:14px;color:var(--sub);min-height:56px;font-family:inherit}
+.tabs button.on{color:var(--pri);font-weight:700}
+.page{display:none}.page.on{display:block}
+.alert{border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.alert.red{background:var(--warnbg);color:#7b1f16}
+.alert.amber{background:var(--amberbg);color:#6b4a10}
+.alert.green{background:var(--pri2);color:#1d5246}
+.hero{display:flex;align-items:center;gap:6px}
+.hero svg{width:130px;flex:none}
+.bubble{position:relative;background:var(--pri2);border-radius:14px;padding:10px 12px;font-size:15px}
+.stats{display:flex;text-align:center}
+.stats div{flex:1}
+.stats b{display:block;font-size:24px;color:var(--pri);line-height:1.3}
+.stats span{font-size:12px;color:var(--sub)}
+ul.plain{margin:4px 0;padding-left:20px}
+ul.plain li{margin:4px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f2f2;font-size:15px}
+.chk:last-child{border-bottom:0}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pri)}
+details{border-bottom:1px solid #f0f2f2;padding:8px 0}
+details:last-child{border-bottom:0}
+summary{font-weight:600;font-size:15px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details p{font-size:14px;color:#333;margin:6px 0}
+.tag{display:inline-block;font-size:12px;background:#eef0f0;color:#555;border-radius:6px;padding:0 6px;margin-left:6px;font-weight:400}
+.switch{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.switch input{width:48px;height:28px;accent-color:var(--pri)}
+select{font-size:16px;padding:8px;border-radius:10px;border:1px solid #d5dbda;background:#fff;font-family:inherit}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}
+.cal div{aspect-ratio:1;border-radius:8px;background:#eef0f0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777}
+.cal .l1{background:#9fd3c4;color:#123}.cal .l2{background:var(--pri);color:#fff}.cal .sy{background:#f3b1a9;color:#5a120b}
+.cal .td{outline:2px solid #1f2a2a}
+.legend{font-size:12px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}
+.log{font-size:13px;color:#444;padding:6px 0;border-bottom:1px solid #f0f2f2;display:flex;justify-content:space-between}
+textarea{width:100%;min-height:90px;font-size:13px;border-radius:10px;border:1px solid #d5dbda;padding:8px;font-family:monospace}
+/* trainer */
+#trainer{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:50;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+#trainer.on{display:flex}
+#trainer .wrap{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%}
+.tTop{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.prog{height:6px;background:#dfe6e4;border-radius:3px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.tStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;text-align:center}
+.tStage svg{width:min(56vw,230px);height:auto;max-height:32vh}
+.tName{font-size:21px;font-weight:700;margin-top:2px}
+.tPhase{display:inline-block;padding:2px 14px;border-radius:20px;font-weight:700;font-size:16px;margin-top:4px}
+.ph-prep{background:#e8eef7;color:#2c5282}.ph-hold{background:var(--pri);color:#fff}.ph-rest{background:#e3e6e6;color:#444}.ph-loop{background:var(--pri2);color:var(--pri)}.ph-pause{background:#fbd38d;color:#5a3c07}
+.tCount{font-size:68px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tRep{font-size:14px;color:var(--sub)}
+.tCue{font-size:15px;color:#333;background:#fff;border-radius:12px;padding:10px 12px;max-height:20vh;overflow:auto;text-align:left;width:100%;margin-top:6px}
+.tNext{font-size:13px;color:var(--sub);margin-top:4px}
+/* modal */
+#mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:80;display:none;align-items:flex-end;justify-content:center}
+#mask.on{display:flex}
+#modal{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+#modal h2{font-size:19px;margin:0 0 8px}
+.pain{display:flex;align-items:center;gap:10px;margin:10px 0}
+.pain input{flex:1;accent-color:var(--pri);height:30px}
+.pain b{font-size:26px;width:40px;text-align:center;color:var(--pri)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);text-align:center;margin:16px 0}
+
+/* 封面卡片 */
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#dff0ea,#f4f7f6 55%,#e8f2ee);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#cover.hide{display:none}
+.cover-card{width:100%;max-width:430px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(31,82,70,.22);animation:coverIn .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes coverIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.cover-art{position:relative;background:radial-gradient(circle at 78% 12%,rgba(255,255,255,.75),transparent 34%),linear-gradient(155deg,#3b9a83,#2f7d6d 58%,#256657);padding:26px 18px 6px;text-align:center;overflow:hidden}
+.cover-art:before,.cover-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}
+.cover-art:before{width:190px;height:190px;left:-70px;top:-80px}
+.cover-art:after{width:130px;height:130px;right:-45px;bottom:-60px}
+.cover-kicker{position:relative;z-index:2;display:inline-block;color:#dff5ee;font-size:12px;letter-spacing:.28em;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px 4px 15px}
+#coverChar{position:relative;z-index:2;margin-top:4px;animation:coverFloat 3.2s ease-in-out infinite}
+#coverChar svg{width:min(58vw,238px);height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18))}
+@keyframes coverFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cover-say{position:relative;z-index:2;display:inline-block;background:#fff;color:#1d5246;font-size:14px;font-weight:600;border-radius:14px;padding:8px 14px;margin:-16px 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.cover-body{padding:20px 22px 22px;text-align:center}
+.cover-body h1{font-size:27px;line-height:1.3;margin:0 0 8px}
+.cover-body p{color:#66706f;font-size:14px;margin:0 0 16px}
+.cover-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.cover-tags span{background:#e3f1ed;color:#1d5246;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px}
+.cover-btn{display:block;width:100%;border:0;border-radius:14px;background:#2f7d6d;color:#fff;font-size:18px;font-weight:700;padding:15px;cursor:pointer;font-family:inherit;box-shadow:0 10px 22px rgba(47,125,109,.32)}
+.cover-btn:active{transform:scale(.985)}
+.cover-foot{color:#98a3a1;font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="cover-card">
+    <div class="cover-art">
+      <span class="cover-kicker">颈椎康复 · 每日跟练</span>
+      <div id="coverChar"></div>
+      <div class="cover-say">脖子挺直，下巴微收，今天也练 10 分钟。</div>
+    </div>
+    <div class="cover-body">
+      <h1>长健的颈椎康复计划</h1>
+      <p>不用低头看屏幕，手机立在桌上听口令做。<br>练完打卡，酸痛分数一起记下来。</p>
+      <div class="cover-tags"><span>完整版约 11 分钟</span><span>工间版约 3 分钟</span><span>语音跟练</span></div>
+      <button class="cover-btn" onclick="document.getElementById('cover').classList.add('hide')">打开康复计划</button>
+      <div class="cover-foot">训练 · 防复发 · 记录打卡，都在里面</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <header>
+    <h1>长健的颈椎康复计划</h1>
+    <div class="subt" id="dateLine"></div>
+  </header>
+
+  <!-- 首页 -->
+  <section class="page on" id="p-home">
+    <div class="card">
+      <div class="hero">
+        <div id="homeChar"></div>
+        <div class="bubble" id="bubble">长健，今天还没练，10 分钟就够。</div>
+      </div>
+      <button class="btn" onclick="startFlow('full')">完整版跟练<small id="fullDur">约 11 分钟 · 每天 1 次</small></button>
+      <button class="btn sec" onclick="startFlow('office')">工间版跟练<small id="offDur">约 3 分钟 · 上午、下午各 1 次</small></button>
+      <div class="subt">跟练全程有语音和提示音。手机立在桌上，听口令做，不用低头看屏幕。</div>
+    </div>
+
+    <div class="card">
+      <h2>久坐提醒</h2>
+      <div class="switch"><span>开启提醒</span><input type="checkbox" id="remOn"></div>
+      <div class="switch"><span>间隔</span>
+        <select id="remMin"><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select></div>
+      <div class="subt" id="remInfo">页面开着时有效。锁屏或切到别的 App 后手机会暂停网页，建议同时在手机闹钟里设 10:30、15:00、17:00 三个固定提醒。</div>
+    </div>
+
+    <div class="card">
+      <h2>训练节奏 <span class="tag" id="weekTag">第 1 周</span></h2>
+      <ul class="plain">
+        <li><b>第 1–2 周：</b>完整版每天 1 次，工间版每天 2–3 次，用入门档。</li>
+        <li><b>第 3–6 周：</b>没有不适就在“记录”页切到进阶档（保持时间加 3 秒、次数增加）。</li>
+        <li><b>6 周以后：</b>完整版每周至少 4 次，工间版继续每天做，进入维持期。</li>
+        <li><b>降档规则：</b>练完比练前酸痛高 2 分以上，且第二天还没缓解，退回入门档或只做工间版。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>动作清单</h2>
+      <div id="exList"></div>
+    </div>
+
+    <div class="alert red"><b>推拿提醒：</b>可以做肌肉放松、热敷、理疗；不要做“咔嚓”响的颈椎扳法和旋转正骨。原因见“防复发”页。</div>
+  </section>
+
+  <!-- 防复发 -->
+  <section class="page" id="p-prev">
+    <div class="card">
+      <h2>报告怎么看（2026-01-04 DR 片）</h2>
+      <p><b>颈椎曲度变直：</b>正常颈椎向前有个弧度，长期低头看屏幕会把它拉直，颈后肌肉一直处于拉长受力状态，所以脖子肩背发酸。</p>
+      <p><b>颈 2–6 椎间孔变小、钩椎关节边角变尖：</b>神经出口变窄、有轻度骨质增生。现在没有手麻，说明神经没被明显压到，但要避免大幅度绕脖子、用力后仰这类挤压动作。</p>
+      <p><b>寰枢间隙左宽右窄（3.8 mm / 2.0 mm）：</b>可能是拍片时头有点歪，也可能是第 1、2 节颈椎轻度不稳。没有转头头晕、脖子卡住时一般不用处理，但在骨科排除前不做颈椎扳法。</p>
+      <p><b>胸椎正常。</b></p>
+      <h3>所以动作这样选</h3>
+      <ul class="plain">
+        <li>练：收下巴、四向等长对抗（头不动只发力）、W 字夹背、胸椎伸展、胸肌拉伸。</li>
+        <li>不练：米字操、大幅绕颈、用力仰头、用手把头往下掰的拉伸。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>工位自查（逐条勾选，会自动保存）</h2>
+      <div id="ck-desk"></div>
+    </div>
+    <div class="card">
+      <h2>手机和睡觉</h2>
+      <div id="ck-life"></div>
+    </div>
+    <div class="card">
+      <h2>运动选择</h2>
+      <ul class="plain">
+        <li>每周 2–3 次有氧，每次 30 分钟以上：快走、慢跑、自由泳、仰泳。</li>
+        <li>蛙泳如果一直抬头换气，脖子长时间后仰，要游就练埋头换气。</li>
+        <li>健身房暂不做：大重量耸肩、过头推举、头倒立，仰卧起坐不要抱头猛拉。</li>
+        <li>控制体重和腰围，颈肩负担会跟着减轻。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>推拿、理疗、牵引</h2>
+      <ul class="plain">
+        <li>可以：颈肩背肌肉放松、热敷、中频/红外理疗。</li>
+        <li>不要：“咔嚓”响的颈椎扳法、旋转复位。报告提示寰枢间隙不等宽、多个椎间孔变小，骨科查体或核磁排除之前不做。</li>
+        <li>牵引需要医生评估后再做，不要自己买充气颈托或牵引器猛拉。</li>
+      </ul>
+    </div>
+    <div class="alert red">
+      <b>出现下面任何一条，停止训练，去三甲医院骨科 / 脊柱外科（带上 DR 片子和报告）：</b>
+      <ul class="plain">
+        <li>手臂或手指发麻、放电样串痛、握力变差</li>
+        <li>转头时头晕、恶心、眼前发黑</li>
+        <li>走路发飘像踩棉花，系扣子、拿筷子变笨</li>
+        <li>脖子歪斜卡住转不动，或近期受过外伤</li>
+        <li>夜里痛到睡不着、休息不缓解，或伴发热、体重下降</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 记录 -->
+  <section class="page" id="p-log">
+    <div class="card">
+      <div class="stats">
+        <div><b id="stStreak">0</b><span>连续天数</span></div>
+        <div><b id="stWeek">0</b><span>近 7 天次数</span></div>
+        <div><b id="stTotal">0</b><span>累计次数</span></div>
+        <div><b id="stPain">-</b><span>最近酸痛</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>近 4 周打卡</h2>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><i style="background:#9fd3c4"></i>练 1 次<i style="background:#2f7d6d"></i>2 次及以上<i style="background:#f3b1a9"></i>有不适</div>
+    </div>
+    <div class="card">
+      <h2>练后酸痛趋势（0–10 分）</h2>
+      <div id="trend"></div>
+    </div>
+    <div class="card">
+      <h2>最近记录</h2>
+      <div id="logs"></div>
+    </div>
+    <div class="card">
+      <h2>设置</h2>
+      <div class="switch"><span>语音和提示音</span><input type="checkbox" id="voiceOn"></div>
+      <div class="switch"><span>强度档位</span>
+        <select id="level"><option value="1">入门档</option><option value="2">进阶档</option></select></div>
+      <button class="btn sm sec" onclick="testVoice()">试听语音</button>
+    </div>
+    <div class="card">
+      <h2>数据备份</h2>
+      <p class="subt">记录只存在这台手机的浏览器里。换手机、清理浏览器缓存前，先导出备份码发给自己。</p>
+      <div class="row">
+        <button class="btn sm ghost" onclick="exportData()">导出备份码</button>
+        <button class="btn sm ghost" onclick="importData()">导入备份码</button>
+      </div>
+    </div>
+    <div class="foot">按 2026-01-04 DR 报告和“颈肩酸痛、无手麻头晕”的情况编排，用于日常康复训练，不替代医生面诊。</div>
+  </section>
+</div>
+
+<nav class="tabs">
+  <button class="on" data-p="home">训练</button>
+  <button data-p="prev">防复发</button>
+  <button data-p="log">记录</button>
+</nav>
+
+<!-- 跟练 -->
+<div id="trainer"><div class="wrap">
+  <div class="tTop"><span id="tIdx">1 / 11</span><span id="tLeft">剩余 --:--</span></div>
+  <div class="prog"><i id="tProg"></i></div>
+  <div class="tStage">
+    <div id="trainChar"></div>
+    <div class="tName" id="tName">-</div>
+    <div><span class="tPhase ph-prep" id="tPhase">准备</span></div>
+    <div class="tCount" id="tCount">5</div>
+    <div class="tRep" id="tRep"></div>
+    <div class="tCue" id="tCue"></div>
+    <div class="tNext" id="tNext"></div>
+  </div>
+  <div class="row">
+    <button class="btn sm ghost" id="bPause" onclick="togglePause()">暂停</button>
+    <button class="btn sm ghost" onclick="skipEx()">跳过这个动作</button>
+  </div>
+  <button class="btn warn" onclick="symptomStop()">手麻 / 串痛 / 头晕，立即停止</button>
+  <button class="btn sm ghost" onclick="quitSession()" style="margin-top:0">结束训练</button>
+</div></div>
+
+<div id="mask"><div id="modal"></div></div>
+
+<script>
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var KEY='cj_neck_v1', NAME='长健';
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,logs:[],flags:{},checks:{},remind:{on:false,min:45},voice:true,level:1}}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- 卡通人物 ---------- */
+function charSVG(){return ''+
+'<svg viewBox="0 0 200 232" xmlns="http://www.w3.org/2000/svg">'+
+'<ellipse cx="100" cy="228" rx="66" ry="4" fill="#000" opacity=".07"/>'+
+'<g class="neck"><rect x="89" y="104" width="22" height="24" rx="7" fill="#eec19b"/></g>'+
+'<g class="body">'+
+ '<path d="M54 140 Q58 121 84 119 L116 119 Q142 121 146 140 L154 232 L46 232 Z" fill="#4a90c2"/>'+
+ '<path d="M85 119 Q100 133 115 119" fill="#eec19b" stroke="#3a78a6" stroke-width="3"/>'+
+ '<path d="M72 205 Q100 216 128 205" stroke="#3f80b0" stroke-width="2" fill="none"/>'+
+ '<text x="100" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" opacity=".9">健</text>'+
+'</g>'+
+'<g class="head">'+
+ '<circle cx="56" cy="80" r="9" fill="#f2c9a5"/><circle cx="144" cy="80" r="9" fill="#f2c9a5"/>'+
+ '<ellipse cx="100" cy="76" rx="44" ry="42" fill="#f6d2b0"/>'+
+ '<path class="chin2" d="M84 113 Q100 121 116 113" stroke="#d9a982" stroke-width="2.5" fill="none" opacity="0"/>'+
+ '<path d="M56 74 Q50 32 90 27 L94 16 L102 26 L110 13 L115 27 L124 20 L123 31 Q150 38 145 74 Q141 56 122 50 Q104 58 82 50 Q64 56 56 74Z" fill="#1d1d1f"/>'+
+ '<path d="M57 54 Q100 28 145 50" stroke="#f28bb0" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+ '<g class="eo" stroke="#2b2b2b" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M75 79 Q82 71 89 79"/><path d="M111 79 Q118 71 125 79"/></g>'+
+ '<g class="ec" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"><path d="M75 77 Q82 82 89 77"/><path d="M111 77 Q118 82 125 77"/></g>'+
+ '<ellipse cx="72" cy="92" rx="7" ry="4" fill="#f4a0a0" opacity=".6"/><ellipse cx="128" cy="92" rx="7" ry="4" fill="#f4a0a0" opacity=".6"/>'+
+ '<path d="M90 96 Q100 106 110 96 Z" fill="#e9776b" stroke="#7a3b2e" stroke-width="2.5" stroke-linejoin="round"/>'+
+'</g>'+
+arm('L',61)+arm('R',139)+
+'</svg>'}
+function arm(s,x){return '<g class="arm'+s+'">'+
+ '<rect x="'+(x-9)+'" y="128" width="18" height="26" rx="9" fill="#4a90c2"/>'+
+ '<rect x="'+(x-8)+'" y="146" width="16" height="28" rx="8" fill="#f2c9a5"/>'+
+ '<g class="fore'+s+'"><rect x="'+(x-7)+'" y="166" width="14" height="36" rx="7" fill="#f2c9a5"/>'+
+ '<circle cx="'+x+'" cy="205" r="8.5" fill="#f6d2b0"/></g></g>'}
+
+var POSE={
+ rest:{lu:8,lf:0,ru:-8,rf:0},
+ foreR:{lu:8,lf:0,ru:-162,rf:-61},
+ back:{lu:141,lf:74,ru:-141,rf:-74},
+ sideL:{lu:8,lf:0,ru:-128,rf:-88},
+ sideR:{lu:128,lf:88,ru:-8,rf:0},
+ wA:{lu:75,lf:105,ru:-75,rf:-105},
+ wB:{lu:55,lf:120,ru:-55,rf:-120},
+ goal:{lu:90,lf:90,ru:-90,rf:-90},
+ clasp:{lu:-14,lf:-6,ru:14,rf:6},
+ wave:{lu:8,lf:0,ru:-150,rf:-20}
+};
+
+/* ---------- 动作库 ---------- */
+var EX={
+ rolls:{n:'肩部后环绕',s:'双肩向上耸、向后转、再沉下去，头不动',cue:'坐直，双肩向上耸起、向后转、再往下沉，慢慢画圈，每圈约 3 秒。头保持不动，只动肩膀。',mode:'loop',period:3.2,A:'rest',anim:'rolls'},
+ chin:{n:'收下巴（颈部后缩）',s:'眼睛平视，下巴水平往后收',cue:'眼睛平视前方，下巴水平往后收，做出双下巴，后脑勺往上顶。不要低头，也不要仰头。后颈有轻微拉伸感即可。',mode:'hold',A:'rest',hb:{hdy:3,hs:.97,chin:1},word:'收'},
+ isoF:{n:'等长对抗 · 向前',s:'手贴额头，头往前顶，头不动',cue:'右手掌贴住额头，头往前顶，手往后挡，头保持不动。用三到五成力，正常呼吸，不要憋气。',mode:'hold',A:'foreR',trem:1,word:'顶住'},
+ isoB:{n:'等长对抗 · 向后',s:'双手托住后脑，头往后顶，头不动',cue:'双手交叉托住后脑勺，头往后顶，手往前挡，头保持不动。三到五成力，正常呼吸。',mode:'hold',A:'back',trem:1,word:'顶住'},
+ isoL:{n:'等长对抗 · 左侧',s:'左手贴左太阳穴，头往左顶，头不动',cue:'左手掌贴住左侧太阳穴，头往左顶，手挡住，头保持不动。三到五成力。',mode:'hold',A:'sideL',trem:1,word:'顶住'},
+ isoR:{n:'等长对抗 · 右侧',s:'右手贴右太阳穴，头往右顶，头不动',cue:'右手掌贴住右侧太阳穴，头往右顶，手挡住，头保持不动。三到五成力。',mode:'hold',A:'sideR',trem:1,word:'顶住'},
+ W:{n:'W 字夹背',s:'手臂抬成 W，肩胛骨往后往下夹',cue:'双臂抬起成 W 形，手肘弯曲，把两侧肩胛骨往后、往下夹紧，胸口打开，下巴微收。不要耸肩。',mode:'hold',A:'wA',B:'wB',word:'夹紧'},
+ thor:{n:'胸椎伸展（靠椅背）',s:'双手托后脑，胸口向上抬，脖子不后仰',cue:'坐在有靠背的椅子上，靠背上沿抵住肩胛骨下方。双手托住后脑，胸口向上抬、上背向后靠。眼睛看前方，脖子不要往后仰。',mode:'hold',A:'back',hb:{bdy:-3,bs:1.03,hdy:-4},word:'挺胸'},
+ door:{n:'门框胸肌拉伸',s:'小臂贴门框，身体慢慢前倾',cue:'站在门框中间，双臂抬起，小臂贴住门框两侧，身体慢慢前倾，胸前有拉开感就停。脖子放松，不要往前探头。',mode:'hold',A:'goal',hb:{bs:1.04,bdy:-2},word:'前倾保持'},
+ clasp:{n:'背后扩胸',s:'双手身后交叉，挺胸夹背',cue:'双手在身后十指交叉，手臂伸直往后下方拉，挺胸，肩胛骨往后夹，下巴微收。',mode:'hold',A:'clasp',hb:{bs:1.03,hdy:-2},word:'扩胸'},
+ trapR:{n:'斜方肌轻拉伸 · 头向右倒',s:'头慢慢往右肩倒，左边脖子微酸就停',cue:'坐直，左手抓住椅子边沿。头慢慢往右肩方向侧倒，左侧脖子有微酸感就停，不要用手去拉头。',mode:'hold',A:'rest',hb:{hr:-15},word:'保持'},
+ trapL:{n:'斜方肌轻拉伸 · 头向左倒',s:'头慢慢往左肩倒，右边脖子微酸就停',cue:'坐直，右手抓住椅子边沿。头慢慢往左肩方向侧倒，右侧脖子有微酸感就停，不要用手去拉头。',mode:'hold',A:'rest',hb:{hr:15},word:'保持'},
+ breathe:{n:'收下巴 + 腹式呼吸',s:'下巴微收，鼻子吸气，嘴巴慢慢呼气',cue:'保持下巴微收，双肩放松下沉。鼻子吸气 4 秒，肚子鼓起；嘴巴慢慢呼气 3 秒，肚子回收。',mode:'loop',period:7,A:'rest',anim:'breathe'}
+};
+var ORDER=['rolls','chin','isoF','isoB','isoL','isoR','W','thor','door','trapR','trapL','breathe','clasp'];
+
+function program(kind){
+ var adv=S.level==2, h=adv?3:0;
+ if(kind==='office')return [
+  {e:'rolls',dur:30},{e:'chin',reps:6,hold:5,rest:3},{e:'W',reps:10,hold:3,rest:2},{e:'clasp',reps:2,hold:15,rest:5}];
+ return [
+  {e:'rolls',dur:40},
+  {e:'chin',reps:adv?12:10,hold:5+h,rest:3},
+  {e:'isoF',reps:4,hold:6+h,rest:4},{e:'isoB',reps:4,hold:6+h,rest:4},
+  {e:'isoL',reps:4,hold:6+h,rest:4},{e:'isoR',reps:4,hold:6+h,rest:4},
+  {e:'W',reps:adv?15:12,hold:3,rest:2},
+  {e:'thor',reps:8,hold:3,rest:3},
+  {e:'door',reps:3,hold:adv?30:20,rest:5},
+  {e:'trapR',reps:2,hold:20,rest:5},{e:'trapL',reps:2,hold:20,rest:5},
+  {e:'breathe',dur:42}];
+}
+function build(prog){
+ var segs=[];
+ prog.forEach(function(it,idx){
+  var ex=EX[it.e], intro=(idx===0?'开始。':'下一个，')+ex.n+'。'+ex.s;
+  segs.push({k:'prep',ex:it.e,idx:idx,dur:Math.max(6,Math.ceil(intro.length/4.2)+1),say:intro});
+  if(ex.mode==='loop'){segs.push({k:'loop',ex:it.e,idx:idx,dur:it.dur,say:''});}
+  else for(var r=1;r<=it.reps;r++){
+   segs.push({k:'hold',ex:it.e,idx:idx,dur:it.hold,rep:r,reps:it.reps,say:ex.word});
+   if(r<it.reps)segs.push({k:'rest',ex:it.e,idx:idx,dur:it.rest,rep:r,reps:it.reps,say:'放松'});
+  }
+ });
+ return segs;
+}
+function totalSec(kind){return build(program(kind)).reduce(function(a,s){return a+s.dur},0)}
+function fmt(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+
+/* ---------- 声音 ---------- */
+var AC=null;
+function ac(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C){try{AC=new C()}catch(e){}}}if(AC&&AC.state==='suspended'){AC.resume()}return AC}
+function beep(f,d,v){if(!S.voice)return;var a=ac();if(!a)return;f=f||880;d=d||.12;v=v||.25;
+ var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);
+ o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d+.03)}
+var zhVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/zh[-_]CN/i.test(vs[i].lang)){zhVoice=vs[i];return}}for(i=0;i<vs.length;i++){if(/^zh/i.test(vs[i].lang)){zhVoice=vs[i];return}}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!S.voice||!t||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=1.05;if(zhVoice)u.voice=zhVoice;speechSynthesis.speak(u)}catch(e){}}
+function testVoice(){ac();beep(660);say(NAME+'，下巴往后收，保持五秒。');if(!('speechSynthesis' in window))toast('这个浏览器不支持语音播报，跟练时只有提示音。建议用 Safari 或手机自带浏览器打开。')}
+
+/* ---------- 常亮 ---------- */
+var WL=null;
+function lockOn(){try{if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(function(w){WL=w}).catch(function(){})}}catch(e){}}
+function lockOff(){try{if(WL)WL.release()}catch(e){}WL=null}
+
+/* ---------- 动画 ---------- */
+var chars=[];
+function mountChar(el){el.innerHTML=charSVG();var svg=el.querySelector('svg');var c={svg:svg,cur:{lu:8,lf:0,ru:-8,rf:0,hdx:0,hdy:0,hr:0,hs:1,bdy:0,bs:1,chin:0,eyes:0,ady:0},ctx:null,el:el};
+ ['armL','foreL','armR','foreR','head','body','neck','chin2','eo','ec'].forEach(function(n){c[n]=svg.querySelector('.'+n)});chars.push(c);return c}
+function target(c,t){
+ var ctx=c.ctx, h={hdx:0,hdy:0,hr:0,hs:1,bdy:0,bs:1,chin:0,eyes:0,ady:0}, p;
+ if(!ctx||ctx.k==='idle'){p=Object.assign({},POSE.wave);p.rf=-20+28*Math.sin(t*4);return Object.assign(h,p)}
+ if(ctx.k==='cheer'){p=Object.assign({},POSE.goal);var w=10*Math.sin(t*6);p.lu+=w;p.ru-=w;h.hdy=-2*Math.abs(Math.sin(t*6));return Object.assign(h,p)}
+ if(ctx.k==='pause'){return Object.assign(h,POSE.rest)}
+ var ex=EX[ctx.ex], holding=ctx.k==='hold'||(ctx.k==='prep'&&ex.mode==='hold'&&Math.floor(t/1.6)%2===1);
+ p=Object.assign({},POSE[holding&&ex.B?ex.B:ex.A]);
+ if(holding&&ex.hb)Object.assign(h,ex.hb);
+ if(ex.mode==='loop'&&(ctx.k==='loop'||ctx.k==='prep')){
+  if(ex.anim==='rolls'){var ph=t*2*Math.PI/ex.period;h.ady=-7*Math.max(0,Math.sin(ph));h.bs=1+.015*Math.max(0,Math.cos(ph))}
+  if(ex.anim==='breathe'){var q=(t%ex.period);var f=q<4?q/4:1-(q-4)/3;h.bs=1+.035*f;h.bdy=-2*f;h.eyes=1;h.chin=.6}
+ }
+ return Object.assign(h,p);
+}
+function frame(ts){
+ var t=ts/1000;
+ chars.forEach(function(c){
+  if(!c.el.offsetParent&&c.el.closest('#trainer:not(.on)'))return;
+  var tg=target(c,t),k,cur=c.cur;
+  var lf=/^#qa-/.test(location.hash)?1:.14;for(k in tg){cur[k]+=(tg[k]-cur[k])*lf}
+  var tr=(c.ctx&&c.ctx.k==='hold'&&EX[c.ctx.ex].trem)?Math.sin(t*45)*.7:0;
+  c.armL.setAttribute('transform','translate(0 '+(cur.ady+cur.bdy)+') rotate('+cur.lu+' 61 134)');
+  c.foreL.setAttribute('transform','rotate('+cur.lf+' 61 172)');
+  c.armR.setAttribute('transform','translate(0 '+(cur.ady+cur.bdy)+') rotate('+cur.ru+' 139 134)');
+  c.foreR.setAttribute('transform','rotate('+cur.rf+' 139 172)');
+  c.head.setAttribute('transform','translate('+(cur.hdx+tr)+' '+(cur.hdy+cur.bdy+cur.ady*.3)+') rotate('+cur.hr+' 100 116) translate(100 116) scale('+cur.hs+') translate(-100 -116)');
+  c.neck.setAttribute('transform','translate(0 '+(cur.hdy*.5+cur.bdy)+')');
+  c.body.setAttribute('transform','translate(0 '+cur.bdy+') translate(100 232) scale('+cur.bs+' '+(1+(cur.bs-1)*.6)+') translate(-100 -232)');
+  c.chin2.setAttribute('opacity',cur.chin.toFixed(2));
+  c.eo.setAttribute('opacity',(1-cur.eyes).toFixed(2));c.ec.setAttribute('opacity',cur.eyes.toFixed(2));
+ });
+ requestAnimationFrame(frame);
+}
+
+/* ---------- 跟练引擎 ---------- */
+var T=null;
+function begin(kind,painBefore){
+ ac();if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+ var segs=build(program(kind));
+ T={kind:kind,prog:program(kind),segs:segs,i:-1,segStart:0,paused:false,pausedAt:0,total:segs.reduce(function(a,s){return a+s.dur},0),done:0,startAt:Date.now(),last:-1,painBefore:painBefore};
+ $('#trainer').classList.add('on');lockOn();
+ if(!('wakeLock' in navigator))toast('这个浏览器不支持屏幕常亮，跟练前请把手机“自动锁定”时间调到 5 分钟以上。');
+ next();T.timer=setInterval(tick,200);
+}
+function next(){
+ if(T.i>=0)T.done+=T.segs[T.i].dur;
+ T.i++;
+ if(T.i>=T.segs.length){finish();return}
+ var s=T.segs[T.i];T.segStart=Date.now();T.last=-1;
+ trainChar.ctx={k:s.k,ex:s.ex};
+ if(s.k==='hold'||s.k==='loop')beep(990,.15);
+ if(s.k==='rest')beep(520,.15);
+ say(s.say);
+ render(s,s.dur);
+}
+function tick(){
+ if(!T||T.paused)return;
+ var s=T.segs[T.i], el=(Date.now()-T.segStart)/1000, rem=s.dur-el, sec=Math.ceil(rem);
+ if(sec!==T.last){T.last=sec;
+  if(sec<=3&&sec>=1&&(s.k==='hold'||s.k==='prep'||s.k==='loop'))beep(740,.08,.18);
+  if(s.k==='loop'&&s.ex==='breathe'){var q=Math.floor(el)%7;if(q===0)say('吸气');if(q===4)say('呼气')}
+  render(s,rem);
+ }
+ if(rem<=0)next();
+}
+function render(s,rem){
+ var ex=EX[s.ex], it=T.prog[s.idx];
+ $('#tIdx').textContent=(s.idx+1)+' / '+T.prog.length;
+ var elapsed=T.done+(s.dur-Math.max(0,rem));
+ $('#tLeft').textContent='剩余 '+fmt(T.total-elapsed);
+ $('#tProg').style.width=(100*elapsed/T.total).toFixed(1)+'%';
+ $('#tName').textContent=ex.n;
+ var ph=$('#tPhase'), map={prep:['准备','ph-prep'],hold:[ex.word,'ph-hold'],rest:['放松','ph-rest'],loop:['跟着做','ph-loop']};
+ if(T.paused){ph.textContent='已暂停';ph.className='tPhase ph-pause'}else{ph.textContent=map[s.k][0];ph.className='tPhase '+map[s.k][1]}
+ $('#tCount').textContent=Math.max(0,Math.ceil(rem));
+ $('#tRep').textContent=s.reps?('第 '+s.rep+' / '+s.reps+' 次 · 每次保持 '+it.hold+' 秒'):(ex.mode==='loop'?'连续做 '+it.dur+' 秒':'');
+ $('#tCue').textContent=ex.cue;
+ var nx=T.prog[s.idx+1];$('#tNext').textContent=nx?('下一个：'+EX[nx.e].n):'最后一个动作';
+}
+function togglePause(){
+ if(!T)return;
+ if(!T.paused){T.paused=true;T.pausedAt=Date.now();trainChar.ctx={k:'pause'};$('#bPause').textContent='继续';try{speechSynthesis.cancel()}catch(e){}}
+ else{T.paused=false;T.segStart+=Date.now()-T.pausedAt;var s=T.segs[T.i];trainChar.ctx={k:s.k,ex:s.ex};$('#bPause').textContent='暂停';ac();}
+ var s2=T.segs[T.i];render(s2,s2.dur-(( (T.paused?T.pausedAt:Date.now())-T.segStart)/1000));
+}
+function skipEx(){
+ if(!T)return;if(T.paused)togglePause();
+ var idx=T.segs[T.i].idx;
+ while(T.i+1<T.segs.length&&T.segs[T.i+1].idx===idx){T.i++;T.done+=T.segs[T.i].dur}
+ next();
+}
+function endSession(){if(T&&T.timer)clearInterval(T.timer);lockOff();try{speechSynthesis.cancel()}catch(e){}}
+function quitSession(){
+ if(!T)return;
+ var wasPaused=T.paused;if(!wasPaused)togglePause();
+ modal('<h2>结束这次训练？</h2><p class="subt">已练 '+fmt((Date.now()-T.startAt)/1000)+'。中途结束不计入打卡。</p>'+
+ '<button class="btn" onclick="closeModal();togglePause()">继续练</button><button class="btn ghost" onclick="closeModal();endSession();T=null;$(\'#trainer\').classList.remove(\'on\')">结束</button>');
+}
+function symptomStop(){
+ if(!T)return;endSession();
+ S.logs.push({d:dkey(),t:Date.now(),kind:T.kind,sym:1,sec:Math.round((Date.now()-T.startAt)/1000)});save();
+ var exn=EX[T.segs[T.i].ex].n;T=null;
+ modal('<h2>已停止</h2><div class="alert red">出现症状时的动作：'+exn+'</div>'+
+ '<ul class="plain"><li>先坐下休息，今天不要再做颈部动作，不要按揉、扳脖子。</li>'+
+ '<li>30 分钟内没有缓解，或者之后又出现，去三甲医院骨科 / 脊柱外科，带上 DR 片子和报告，建议医生考虑颈椎核磁。</li>'+
+ '<li>如果是头晕、恶心，或手臂无力、走路发飘，当天就去。</li>'+
+ '<li>恢复后再练，先只做工间版，跳过引起症状的那个动作。</li></ul>'+
+ '<button class="btn" onclick="closeModal();$(\'#trainer\').classList.remove(\'on\');refresh()">知道了</button>');
+}
+function finish(){
+ var sec=Math.round((Date.now()-T.startAt)/1000);endSession();
+ trainChar.ctx={k:'cheer'};beep(880,.12);setTimeout(function(){beep(1175,.2)},160);say(NAME+'，练完了，打卡成功。');
+ var pb=T.painBefore;
+ modal('<h2>练完了！用时 '+fmt(sec)+'</h2><p>现在脖子肩背酸痛几分？</p>'+painUI('pa',pb==null?3:pb)+
+ '<button class="btn" id="saveBtn">保存打卡</button>');
+ $('#saveBtn').onclick=function(){
+  var pa=+$('#pa').value;S.logs.push({d:dkey(),t:Date.now(),kind:T.kind,sec:sec,pb:pb,pa:pa});save();
+  var msg=(pb!=null&&pa>=pb+2)?'<div class="alert amber">练完比练前酸了 '+(pa-pb)+' 分。明天动作幅度减小、发力降到三成；第二天还没缓解就退回入门档或只做工间版。</div>':
+   '<div class="alert green">已记录。保持这个节奏，下次提醒到了起来做工间版。</div>';
+  T=null;modal('<h2>打卡成功</h2>'+msg+'<button class="btn" onclick="closeModal();$(\'#trainer\').classList.remove(\'on\');refresh()">返回</button>');
+ };
+}
+
+/* ---------- 训练前检查 ---------- */
+var FLAGS=['手臂或手指发麻、放电样串痛、握力变差','转头时头晕、恶心、眼前发黑','走路发飘像踩棉花，手变笨（系扣子、拿筷子费劲）','脖子歪斜卡住转不动，或最近受过外伤','夜里痛到睡不着，或伴发热'];
+function startFlow(kind){
+ ac();
+ var f=S.flags[dkey()];
+ if(f&&f.ok){askPain(kind);return}
+ var h='<h2>今天训练前先自查</h2><p class="subt">每天第一次训练时检查一次。有任何一条，勾上。</p>';
+ FLAGS.forEach(function(x,i){h+='<label class="chk"><input type="checkbox" class="rf" value="'+i+'"><span>'+x+'</span></label>'});
+ h+='<button class="btn" id="rfOk">确认</button>';
+ modal(h);
+ $('#rfOk').onclick=function(){
+  var hit=[].slice.call(document.querySelectorAll('.rf')).filter(function(x){return x.checked}).map(function(x){return FLAGS[+x.value]});
+  if(hit.length){S.flags[dkey()]={ok:false,hit:hit};save();
+   modal('<h2>今天先不练</h2><div class="alert red">'+hit.join('<br>')+'</div><p>这些情况说明可能有神经、血管或寰枢关节方面的问题，单靠训练解决不了，乱练还可能加重。</p><p><b>去三甲医院骨科 / 脊柱外科</b>，带上 2026-01-04 的 DR 片子和报告，跟医生说清楚症状，按医生意见补查颈椎核磁或 CT。</p>'+
+   '<button class="btn ghost" onclick="closeModal()">知道了</button><button class="btn ghost sm" onclick="delete S.flags[dkey()];save();startFlow(\''+kind+'\')">勾错了，重新自查</button>');
+  }else{S.flags[dkey()]={ok:true};save();askPain(kind)}
+ };
+}
+function painUI(id,v){return '<div class="pain"><input type="range" min="0" max="10" step="1" value="'+v+'" id="'+id+'" oninput="document.getElementById(\''+id+'v\').textContent=this.value"><b id="'+id+'v">'+v+'</b></div><div class="scale"><span>0 不酸</span><span>5 明显酸痛</span><span>10 最痛</span></div>'}
+function askPain(kind){
+ modal('<h2>现在脖子肩背酸痛几分？</h2>'+painUI('pb',3)+'<div id="painTip"></div><button class="btn" id="goBtn">开始'+(kind==='full'?'完整版':'工间版')+'</button><button class="btn ghost sm" onclick="closeModal()">取消</button>');
+ var tip=function(){var v=+$('#pb').value;$('#painTip').innerHTML=v>=7?'<div class="alert amber">酸痛较重。今天先热敷 15 分钟，只做工间版，动作幅度减半。连续 3 天在 7 分以上不缓解，去医院看。</div>':''};
+ $('#pb').addEventListener('input',tip);
+ $('#goBtn').onclick=function(){var v=+$('#pb').value;closeModal();begin((v>=7&&kind==='full')?'office':kind,v)};
+}
+
+/* ---------- 久坐提醒 ---------- */
+var nextRemind=0;
+function resetRemind(){nextRemind=Date.now()+S.remind.min*60000;updRemInfo()}
+function updRemInfo(){var d=new Date(nextRemind);$('#remInfo').innerHTML=(S.remind.on?'<b>下次提醒 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</b>。':'')+'页面开着时有效。锁屏或切到别的 App 后手机会暂停网页，建议同时在手机闹钟里设 10:30、15:00、17:00 三个固定提醒。'}
+setInterval(function(){
+ if(!S.remind.on||T||!nextRemind||Date.now()<nextRemind)return;
+ resetRemind();
+ try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ beep(880);setTimeout(function(){beep(880)},250);say(NAME+'，坐了'+S.remind.min+'分钟了，起来做个工间版。');
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('该起来活动了',{body:'做 3 分钟工间版：收下巴、W 字夹背、背后扩胸'})}catch(e){}
+ modal('<h2>坐了 '+S.remind.min+' 分钟了</h2><p>站起来，做 3 分钟工间版。</p><button class="btn" onclick="closeModal();startFlow(\'office\')">现在做</button><button class="btn ghost" onclick="closeModal()">稍后</button>');
+},15000);
+
+/* ---------- 防复发清单 ---------- */
+var CK={desk:[
+ ['d1','显示器上沿和眼睛平齐或略低，看屏幕中心时视线微微向下'],
+ ['d2','屏幕距离约一臂（50–70 厘米）'],
+ ['d3','笔记本电脑垫支架，配外接键盘鼠标'],
+ ['d4','椅子高度：大腿和地面平行，双脚平放，手肘约 90 度'],
+ ['d5','键盘鼠标贴近身体，够鼠标时不耸肩、不探身'],
+ ['d6','后背贴住椅背，腰后放一个靠垫'],
+ ['d7','每 45 分钟起身一次，做工间版']],
+ life:[
+ ['l1','看手机时举到眼睛高度，手肘撑桌或另一只手托住'],
+ ['l2','不躺在床上举着看、不趴着看手机'],
+ ['l3','仰卧枕头高约一拳（8–10 厘米），脖子后面有支撑不悬空'],
+ ['l4','侧卧枕头高约等于一侧肩宽，头和脊柱一条直线'],
+ ['l5','不趴睡'],
+ ['l6','空调、风扇不对着脖子吹，冬天出门围围巾']]};
+function renderChecks(){['desk','life'].forEach(function(g){var h='';CK[g].forEach(function(x){h+='<label class="chk"><input type="checkbox" data-k="'+x[0]+'"'+(S.checks[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>'});$('#ck-'+g).innerHTML=h});
+ [].forEach.call(document.querySelectorAll('[data-k]'),function(i){i.onchange=function(){S.checks[i.dataset.k]=i.checked;save()}})}
+
+/* ---------- 记录 ---------- */
+function streak(){var days={};S.logs.forEach(function(l){if(!l.sym)days[l.d]=1});var d=new Date(),n=0;if(!days[dkey(d)])d.setDate(d.getDate()-1);while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function refresh(){
+ var ok=S.logs.filter(function(l){return !l.sym}), td=dkey();
+ var todayN=ok.filter(function(l){return l.d===td}).length;
+ var st=streak();
+ $('#bubble').textContent=todayN?(NAME+'，今天已练 '+todayN+' 次'+(st>1?'，连续 '+st+' 天':'')+'。到点起来做工间版。'):(NAME+'，今天还没练'+(st?'，别断了连续 '+st+' 天的记录':'')+'。完整版 11 分钟就够。');
+ $('#stStreak').textContent=st;$('#stTotal').textContent=ok.length;
+ var wk=Date.now()-7*864e5;$('#stWeek').textContent=ok.filter(function(l){return l.t>=wk}).length;
+ var lp=ok.filter(function(l){return l.pa!=null});$('#stPain').textContent=lp.length?lp[lp.length-1].pa:'-';
+ if(ok.length){var f=new Date(ok[0].t);f.setHours(0,0,0,0);$('#weekTag').textContent='现在第 '+(Math.floor((Date.now()-f)/(7*864e5))+1)+' 周'}else $('#weekTag').textContent='还没开始';
+ // calendar
+ var cnt={},sym={};S.logs.forEach(function(l){if(l.sym)sym[l.d]=1;else cnt[l.d]=(cnt[l.d]||0)+1});
+ var h='',d=new Date();d.setDate(d.getDate()-27);
+ for(var i=0;i<28;i++){var k=dkey(d),c=cnt[k]||0;h+='<div class="'+(sym[k]?'sy':c>=2?'l2':c?'l1':'')+(k===td?' td':'')+'">'+d.getDate()+'</div>';d.setDate(d.getDate()+1)}
+ $('#cal').innerHTML=h;
+ // trend
+ var pts=lp.slice(-14);
+ if(pts.length<2){$('#trend').innerHTML='<p class="subt">练满 2 次后显示曲线。</p>'}
+ else{var W=300,H=130,px=function(i){return 24+i*(W-34)/(pts.length-1)},py=function(v){return 10+(10-v)*(H-30)/10};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';
+  [0,5,10].forEach(function(v){s+='<line x1="24" x2="'+(W-10)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="#e3e6e6"/><text x="4" y="'+(py(v)+4)+'" font-size="10" fill="#888">'+v+'</text>'});
+  s+='<polyline fill="none" stroke="#2f7d6d" stroke-width="2.5" points="'+pts.map(function(p,i){return px(i)+','+py(p.pa)}).join(' ')+'"/>';
+  pts.forEach(function(p,i){s+='<circle cx="'+px(i)+'" cy="'+py(p.pa)+'" r="3.5" fill="#2f7d6d"/>'});
+  s+='<text x="24" y="'+(H-2)+'" font-size="10" fill="#888">'+pts[0].d.slice(5)+'</text><text x="'+(W-10)+'" y="'+(H-2)+'" font-size="10" fill="#888" text-anchor="end">'+pts[pts.length-1].d.slice(5)+'</text></svg>';
+  $('#trend').innerHTML=s}
+ // logs
+ var lg=S.logs.slice(-10).reverse();
+ $('#logs').innerHTML=lg.length?lg.map(function(l){var t=new Date(l.t);return '<div class="log"><span>'+l.d.slice(5)+' '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+' · '+(l.kind==='full'?'完整版':'工间版')+'</span><span>'+(l.sym?'<b style="color:#c0392b">出现不适停止</b>':(l.pb!=null?l.pb+' → '+l.pa+' 分':'')+' · '+fmt(l.sec))+'</span></div>'}).join(''):'<p class="subt">还没有记录。</p>';
+}
+function exportData(){var code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ modal('<h2>备份码</h2><p class="subt">全选复制，发到自己微信“文件传输助手”保存。</p><textarea id="bk" readonly>'+code+'</textarea><button class="btn" onclick="var t=$(\'#bk\');t.select();try{document.execCommand(\'copy\');this.textContent=\'已复制\'}catch(e){}">复制</button><button class="btn ghost" onclick="closeModal()">关闭</button>')}
+function importData(){modal('<h2>导入备份码</h2><p class="subt">导入会覆盖这台手机上的现有记录。</p><textarea id="bk2" placeholder="粘贴备份码"></textarea><button class="btn" id="imBtn">导入</button><button class="btn ghost" onclick="closeModal()">取消</button>');
+ $('#imBtn').onclick=function(){try{var o=JSON.parse(decodeURIComponent(escape(atob($('#bk2').value.trim()))));if(o.v!==1)throw 0;S=o;save();closeModal();initUI();toast('导入成功，共 '+S.logs.length+' 条记录。')}catch(e){toast('备份码不对，检查是否复制完整。')}}}
+
+/* ---------- 通用 ---------- */
+function modal(h){$('#modal').innerHTML=h;$('#mask').classList.add('on');$('#modal').scrollTop=0}
+function closeModal(){$('#mask').classList.remove('on')}
+function toast(m){modal('<p>'+m+'</p><button class="btn" onclick="closeModal()">好</button>')}
+function initUI(){
+ $('#voiceOn').checked=!!S.voice;$('#level').value=String(S.level||1);
+ $('#remOn').checked=!!S.remind.on;$('#remMin').value=String(S.remind.min);
+ $('#fullDur').textContent='约 '+Math.round(totalSec('full')/60)+' 分钟 · 每天 1 次'+(S.level==2?' · 进阶档':'');
+ $('#offDur').textContent='约 '+Math.round(totalSec('office')/60)+' 分钟 · 上午、下午各 1 次';
+ renderChecks();refresh();if(S.remind.on)resetRemind();else updRemInfo();
+}
+var wd=['日','一','二','三','四','五','六'],now=new Date();
+$('#dateLine').textContent=(now.getMonth()+1)+' 月 '+now.getDate()+' 日 星期'+wd[now.getDay()]+' · 颈椎曲度变直 / 颈肩酸痛';
+$('#exList').innerHTML=ORDER.map(function(k){var e=EX[k];return '<details><summary>'+e.n+(k==='clasp'?'<span class="tag">工间版</span>':'')+'</summary><p>'+e.cue+'</p></details>'}).join('')+
+ '<p class="subt" style="margin-top:8px">所有动作都在不痛的范围内做，发力三到五成。任何动作引起手麻、串痛或头晕，马上停。</p>';
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){
+ [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});
+ [].forEach.call(document.querySelectorAll('.page'),function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p)});window.scrollTo(0,0);refresh()}});
+$('#voiceOn').onchange=function(){S.voice=this.checked;save()};
+$('#level').onchange=function(){S.level=+this.value;save();initUI()};
+$('#remOn').onchange=function(){S.remind.on=this.checked;save();if(this.checked){resetRemind();try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}else updRemInfo()};
+$('#remMin').onchange=function(){S.remind.min=+this.value;save();if(S.remind.on)resetRemind()};
+$('#mask').addEventListener('click',function(e){if(e.target===this&&!T)closeModal()});
+document.addEventListener('visibilitychange',function(){if(!T)return;if(document.visibilityState==='hidden'){if(!T.paused)togglePause()}else lockOn()});
+var coverChar=mountChar($('#coverChar'));coverChar.ctx={k:'idle'};
+var homeChar=mountChar($('#homeChar'));homeChar.ctx={k:'idle'};
+var trainChar=mountChar($('#trainChar'));
+initUI();requestAnimationFrame(frame);
+/* 版面核验用：地址后加 #qa-数字 直接显示对应训练段 */
+(function(){var m=location.hash.match(/^#qa-(\d+)/);if(!m)return;S.voice=false;begin('full',3);clearInterval(T.timer);
+ for(var i=0;i<+m[1];i++){T.done+=T.segs[T.i].dur;T.i++}var s=T.segs[T.i];trainChar.ctx={k:s.k,ex:s.ex};render(s,s.dur);closeModal()})();
+</script>
+</body>
+</html>
